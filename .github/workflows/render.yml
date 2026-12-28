@@ -1,0 +1,14 @@
+name: Render
+on: [workflow_dispatch]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender ffmpeg xvfb
+      - run: xvfb-run blender -b --python render.py
+      - run: ffmpeg -framerate 30 -i output/frame_%04d.png -c:v libx264 -pix_fmt yuv420p video.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: video.mp4
