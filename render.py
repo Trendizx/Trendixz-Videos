@@ -11,7 +11,7 @@ bpy.ops.object.camera_add(location=(0,-8,3), rotation=(math.radians(70),0,0))
 bpy.context.scene.camera = bpy.context.active_object
 bpy.ops.object.light_add(type='SUN', location=(3,-3,6))
 s = bpy.context.scene
-s.render.engine = 'BLENDER_EEVEE'
+s.render.engine = 'BLENDER_WORKBENCH'
 s.render.resolution_x = 540
 s.render.resolution_y = 960
 s.render.fps = 30
